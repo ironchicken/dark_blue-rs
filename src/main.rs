@@ -46,23 +46,23 @@ struct Coin {
 }
 
 trait Update {
-    fn update(&self, delta_time: f32);
+    fn update(&mut self, delta_time: f32);
 }
 
 impl Update for Ground {
-    fn update(&self, delta_time: f32) {}
+    fn update(&mut self, delta_time: f32) {}
 }
 
 impl Update for Player {
-    fn update(&self, delta_time: f32) {}
+    fn update(&mut self, delta_time: f32) {}
 }
 
 impl Update for Lava {
-    fn update(&self, delta_time: f32) {}
+    fn update(&mut self, delta_time: f32) {}
 }
 
 impl Update for Coin {
-    fn update(&self, delta_time: f32) {}
+    fn update(&mut self, delta_time: f32) {}
 }
 
 trait Render {
@@ -85,12 +85,22 @@ impl Render for Coin {
     fn render(&self) {}
 }
 
-fn process_input(mut world: &World) {}
+fn process_input(world: &mut World) {}
 
-fn update(mut world: &World, delta_time: f32) {}
+fn update(world: &mut World, delta_time: f32) {
+    world.ground.iter_mut().for_each(|g| g.update(delta_time));
+    world.player.update(delta_time);
+    world.lava.iter_mut().for_each(|l| l.update(delta_time));
+    world.coins.iter_mut().for_each(|c| c.update(delta_time));
+}
 
 fn render(world: &World) {
     clear_background(BLUE);
+
+    world.ground.iter().for_each(|g| g.render());
+    world.player.render();
+    world.lava.iter().for_each(|l| l.render());
+    world.coins.iter().for_each(|c| c.render());
 }
 
 #[macroquad::main("Dark Blue")]
@@ -100,8 +110,8 @@ async fn main() {
     loop {
         let delta_time = get_frame_time();
 
-        process_input(&world);
-        update(&world, delta_time);
+        process_input(&mut world);
+        update(&mut world, delta_time);
         render(&world);
 
         next_frame().await
