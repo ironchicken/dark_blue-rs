@@ -51,6 +51,21 @@ impl Level {
                 },
             },
         ];
+
+        self.lava = vec![
+            Lava {
+                position: Vec2 {
+                    x: 2.0,
+                    y: self.level_height - 1.0,
+                },
+            },
+            Lava {
+                position: Vec2 {
+                    x: 3.0,
+                    y: self.level_height - 1.0,
+                },
+            },
+        ];
     }
 }
 
