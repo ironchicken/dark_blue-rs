@@ -1,5 +1,7 @@
 use macroquad::prelude::*;
 
+const BLOCK_SIZE: f32 = 16.0;
+
 enum GameState {
     Menu,
     Playing,
@@ -74,7 +76,9 @@ impl Render for Ground {
 }
 
 impl Render for Player {
-    fn render(&self) {}
+    fn render(&self) {
+        draw_rectangle(self.x, self.y, BLOCK_SIZE, 2.0 * BLOCK_SIZE, BLACK);
+    }
 }
 
 impl Render for Lava {
