@@ -14,6 +14,10 @@ struct Level {
     coins: Vec<Coin>,
     level_width: f32,
     level_height: f32,
+    view_port_left: f32,
+    view_port_top: f32,
+    view_port_width: f32,
+    view_port_height: f32,
 }
 
 impl Level {
@@ -27,12 +31,20 @@ impl Level {
             coins: vec![],
             level_width: 0.0,
             level_height: 0.0,
+            view_port_left: 0.0,
+            view_port_top: 0.0,
+            view_port_width: 0.0,
+            view_port_height: 0.0,
         }
     }
 
     fn load_level(&mut self) {
-        self.level_width = 50.0;
+        self.level_width = 100.0;
         self.level_height = 38.0;
+        self.view_port_left = 0.0;
+        self.view_port_top = 0.0;
+        self.view_port_width = 50.0;
+        self.view_port_height = 38.0;
 
         self.player.position.x = 0.0;
         self.player.position.y = self.level_height - 3.0;
@@ -187,8 +199,8 @@ fn render(level: &Level) {
     let height = screen_height();
 
     let block_size = Vec2 {
-        x: width / level.level_width,
-        y: height / level.level_height,
+        x: width / level.view_port_width,
+        y: height / level.view_port_height,
     };
 
     level.ground.iter().for_each(|g| g.render(block_size));
