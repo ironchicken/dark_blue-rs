@@ -66,6 +66,21 @@ impl Level {
                 },
             },
         ];
+
+        self.coins = vec![
+            Coin {
+                position: Vec2 {
+                    x: 1.0,
+                    y: self.level_height - 3.0,
+                },
+            },
+            Coin {
+                position: Vec2 {
+                    x: 2.0,
+                    y: self.level_height - 3.0,
+                },
+            },
+        ];
     }
 }
 
