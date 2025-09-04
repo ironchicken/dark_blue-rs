@@ -17,7 +17,7 @@ struct World {
 impl World {
     fn new() -> Self {
         Self {
-            player: Player { x: 0, y: 0 },
+            player: Player { x: 0.0, y: 0.0 },
             ground: vec![],
             lava: vec![],
             coins: vec![],
@@ -26,23 +26,23 @@ impl World {
 }
 
 struct Ground {
-    x: i32,
-    y: i32,
+    x: f32,
+    y: f32,
 }
 
 struct Player {
-    x: i32,
-    y: i32,
+    x: f32,
+    y: f32,
 }
 
 struct Lava {
-    x: i32,
-    y: i32,
+    x: f32,
+    y: f32,
 }
 
 struct Coin {
-    x: i32,
-    y: i32,
+    x: f32,
+    y: f32,
 }
 
 trait Update {
