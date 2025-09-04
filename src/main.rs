@@ -80,7 +80,15 @@ trait Render {
 }
 
 impl Render for Ground {
-    fn render(&self, block_size: Vec2) {}
+    fn render(&self, block_size: Vec2) {
+        draw_rectangle(
+            self.position.x * block_size.x,
+            self.position.y * block_size.y,
+            block_size.x,
+            block_size.y,
+            LIGHTGRAY,
+        );
+    }
 }
 
 impl Render for Player {
