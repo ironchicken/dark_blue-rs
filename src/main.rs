@@ -1,7 +1,5 @@
 use macroquad::prelude::*;
 
-const BLOCK_SIZE: f32 = 16.0;
-
 enum GameState {
     Menu,
     Playing,
@@ -9,50 +7,52 @@ enum GameState {
     Quit,
 }
 
-struct World {
+struct Level {
     player: Player,
     ground: Vec<Ground>,
     lava: Vec<Lava>,
     coins: Vec<Coin>,
+    level_width: f32,
+    level_height: f32,
 }
 
-impl World {
+impl Level {
     fn new() -> Self {
         Self {
-            player: Player { x: 0.0, y: 0.0 },
+            player: Player {
+                position: Vec2 { x: 0.0, y: 0.0 },
+            },
             ground: vec![],
             lava: vec![],
             coins: vec![],
+            level_width: 0.0,
+            level_height: 0.0,
         }
     }
 
     fn load_level(&mut self) {
-        let width = screen_width();
-        let height = screen_height();
+        self.level_width = 50.0;
+        self.level_height = 38.0;
 
-        self.player.x = 2.0 * BLOCK_SIZE;
-        self.player.y = height - (2.0 * BLOCK_SIZE);
+        self.player.position.x = 0.0;
+        self.player.position.y = self.level_height - 2.0;
     }
 }
 
 struct Ground {
-    x: f32,
-    y: f32,
+    position: Vec2,
 }
 
 struct Player {
-    x: f32,
-    y: f32,
+    position: Vec2,
 }
 
 struct Lava {
-    x: f32,
-    y: f32,
+    position: Vec2,
 }
 
 struct Coin {
-    x: f32,
-    y: f32,
+    position: Vec2,
 }
 
 trait Update {
@@ -76,56 +76,70 @@ impl Update for Coin {
 }
 
 trait Render {
-    fn render(&self);
+    fn render(&self, block_size: Vec2);
 }
 
 impl Render for Ground {
-    fn render(&self) {}
+    fn render(&self, block_size: Vec2) {}
 }
 
 impl Render for Player {
-    fn render(&self) {
-        draw_rectangle(self.x, self.y, BLOCK_SIZE, 2.0 * BLOCK_SIZE, BLACK);
+    fn render(&self, block_size: Vec2) {
+        draw_rectangle(
+            self.position.x * block_size.x,
+            self.position.y * block_size.y,
+            block_size.x,
+            2.0 * block_size.y,
+            BLACK,
+        );
     }
 }
 
 impl Render for Lava {
-    fn render(&self) {}
+    fn render(&self, block_size: Vec2) {}
 }
 
 impl Render for Coin {
-    fn render(&self) {}
+    fn render(&self, block_size: Vec2) {}
 }
 
-fn process_input(world: &mut World) {}
+fn process_input(level: &mut Level) {}
 
-fn update(world: &mut World, delta_time: f32) {
-    world.ground.iter_mut().for_each(|g| g.update(delta_time));
-    world.player.update(delta_time);
-    world.lava.iter_mut().for_each(|l| l.update(delta_time));
-    world.coins.iter_mut().for_each(|c| c.update(delta_time));
+fn update(level: &mut Level, delta_time: f32) {
+    level.ground.iter_mut().for_each(|g| g.update(delta_time));
+    level.player.update(delta_time);
+    level.lava.iter_mut().for_each(|l| l.update(delta_time));
+    level.coins.iter_mut().for_each(|c| c.update(delta_time));
 }
 
-fn render(world: &World) {
+fn render(level: &Level) {
     clear_background(BLUE);
 
-    world.ground.iter().for_each(|g| g.render());
-    world.player.render();
-    world.lava.iter().for_each(|l| l.render());
-    world.coins.iter().for_each(|c| c.render());
+    let width = screen_width();
+    let height = screen_height();
+
+    let block_size = Vec2 {
+        x: width / level.level_width,
+        y: height / level.level_height,
+    };
+
+    level.ground.iter().for_each(|g| g.render(block_size));
+    level.player.render(block_size);
+    level.lava.iter().for_each(|l| l.render(block_size));
+    level.coins.iter().for_each(|c| c.render(block_size));
 }
 
 #[macroquad::main("Dark Blue")]
 async fn main() {
-    let mut world = World::new();
-    world.load_level();
+    let mut level = Level::new();
+    level.load_level();
 
     loop {
         let delta_time = get_frame_time();
 
-        process_input(&mut world);
-        update(&mut world, delta_time);
-        render(&world);
+        process_input(&mut level);
+        update(&mut level, delta_time);
+        render(&level);
 
         next_frame().await
     }
