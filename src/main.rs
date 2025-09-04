@@ -35,7 +35,22 @@ impl Level {
         self.level_height = 38.0;
 
         self.player.position.x = 0.0;
-        self.player.position.y = self.level_height - 2.0;
+        self.player.position.y = self.level_height - 3.0;
+
+        self.ground = vec![
+            Ground {
+                position: Vec2 {
+                    x: 0.0,
+                    y: self.level_height - 1.0,
+                },
+            },
+            Ground {
+                position: Vec2 {
+                    x: 1.0,
+                    y: self.level_height - 1.0,
+                },
+            },
+        ];
     }
 }
 
