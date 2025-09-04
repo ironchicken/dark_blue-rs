@@ -119,7 +119,15 @@ impl Render for Player {
 }
 
 impl Render for Lava {
-    fn render(&self, block_size: Vec2) {}
+    fn render(&self, block_size: Vec2) {
+        draw_rectangle(
+            self.position.x * block_size.x,
+            self.position.y * block_size.y,
+            block_size.x,
+            2.0 * block_size.y,
+            RED,
+        );
+    }
 }
 
 impl Render for Coin {
