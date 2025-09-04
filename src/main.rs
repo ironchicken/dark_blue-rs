@@ -146,7 +146,14 @@ impl Render for Lava {
 }
 
 impl Render for Coin {
-    fn render(&self, block_size: Vec2) {}
+    fn render(&self, block_size: Vec2) {
+        draw_circle(
+            self.position.x * block_size.x + (block_size.x / 2.0),
+            self.position.y * block_size.y + (block_size.y / 2.0),
+            0.30 * block_size.x,
+            GOLD,
+        );
+    }
 }
 
 fn process_input(level: &mut Level) {}
