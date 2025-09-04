@@ -25,6 +25,14 @@ impl World {
             coins: vec![],
         }
     }
+
+    fn load_level(&mut self) {
+        let width = screen_width();
+        let height = screen_height();
+
+        self.player.x = 2.0 * BLOCK_SIZE;
+        self.player.y = height - (2.0 * BLOCK_SIZE);
+    }
 }
 
 struct Ground {
@@ -110,6 +118,7 @@ fn render(world: &World) {
 #[macroquad::main("Dark Blue")]
 async fn main() {
     let mut world = World::new();
+    world.load_level();
 
     loop {
         let delta_time = get_frame_time();
